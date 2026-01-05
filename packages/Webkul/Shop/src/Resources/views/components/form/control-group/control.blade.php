@@ -7,7 +7,6 @@
     @case('hidden')
     @case('text')
     @case('email')
-    @case('password')
     @case('number')
         <v-field
             v-slot="{ field, errors }"
@@ -22,6 +21,38 @@
                 {{ $attributes->except(['value', ':value', 'v-model', 'rules', ':rules', 'label', ':label'])->merge(['class' => 'mb-1.5 w-full rounded-lg border px-5 py-3 text-base font-normal text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 max-sm:px-4 max-md:py-2 max-sm:text-sm']) }}
             >
         </v-field>
+        @break
+
+    @case('password')
+        <v-password-visibility>
+            <template v-slot="{ showPassword, togglePasswordVisibility }">
+                <v-field
+                    v-slot="{ field, errors }"
+                    {{ $attributes->only(['name', ':name', 'value', ':value', 'v-model', 'rules', ':rules', 'label', ':label']) }}
+                    name="{{ $name }}"
+                >
+                    <div class="relative">
+                        <input
+                            :type="showPassword ? 'text' : 'password'"
+                            name="{{ $name }}"
+                            v-bind="field"
+                            :class="[errors.length ? 'border !border-red-500 hover:border-red-500' : '']"
+                            {{ $attributes->except(['value', ':value', 'v-model', 'rules', ':rules', 'label', ':label'])->merge(['class' => 'mb-1.5 w-full rounded-lg border px-5 py-3 text-base font-normal text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 max-sm:px-4 max-md:py-2 max-sm:text-sm ltr:pr-10 rtl:pl-10']) }}
+                        >
+
+                        <span
+                            class="icon-eye absolute top-1/2 -translate-y-1/2 cursor-pointer text-2xl ltr:right-3 rtl:left-3"
+                            :class="{ 'icon-eye-hide': showPassword }"
+                            @click="togglePasswordVisibility"
+                            :aria-label="showPassword ? '@lang('shop::app.components.form.control-group.control.hide-password')' : '@lang('shop::app.components.form.control-group.control.show-password')'"
+                            role="button"
+                            tabindex="0"
+                            @keydown.enter="togglePasswordVisibility"
+                        ></span>
+                    </div>
+                </v-field>
+            </template>
+        </v-password-visibility>
         @break
 
     @case('file')
@@ -233,3 +264,33 @@
             {{ $slot }}
         </v-field>
 @endswitch
+
+@pushOnce('scripts')
+    <script
+        type="text/x-template"
+        id="v-password-visibility-template"
+    >
+        <slot
+            :show-password="showPassword"
+            :toggle-password-visibility="togglePasswordVisibility"
+        ></slot>
+    </script>
+
+    <script type="module">
+        app.component('v-password-visibility', {
+            template: '#v-password-visibility-template',
+
+            data() {
+                return {
+                    showPassword: false,
+                };
+            },
+
+            methods: {
+                togglePasswordVisibility() {
+                    this.showPassword = ! this.showPassword;
+                },
+            },
+        });
+    </script>
+@endPushOnce

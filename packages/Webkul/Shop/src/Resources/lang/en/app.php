@@ -480,6 +480,15 @@ return [
             ],
         ],
 
+        'form' => [
+            'control-group' => [
+                'control' => [
+                    'show-password' => 'Show password',
+                    'hide-password' => 'Hide password',
+                ],
+            ],
+        ],
+
         'layouts' => [
             'header' => [
                 'desktop' => [

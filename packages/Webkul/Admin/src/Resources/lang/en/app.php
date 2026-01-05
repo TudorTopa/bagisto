@@ -4809,6 +4809,15 @@ return [
             ],
         ],
 
+        'form' => [
+            'control-group' => [
+                'control' => [
+                    'show-password' => 'Show password',
+                    'hide-password' => 'Hide password',
+                ],
+            ],
+        ],
+
         'products' => [
             'search' => [
                 'add-btn'       => 'Add Selected Product',
